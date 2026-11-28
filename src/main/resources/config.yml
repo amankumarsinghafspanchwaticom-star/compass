@@ -1,0 +1,112 @@
+# ==============================================================================
+# HunterCompass Configuration (Paper 1.21.11)
+# ==============================================================================
+
+compass:
+  name: "<gradient:#B3001B:#FF4D4D><bold>HUNTER COMPASS</bold></gradient>"
+  enchantment-glint: true
+  # Strict 1-craft server lock (once crafted, nobody else can craft it)
+  one-craft-limit: true
+  # Unlock recipe automatically if the compass despawns or falls into the void before being used
+  unlock-on-lost: true
+  # If true, recipe unlocks again after a hunt finishes and the compass is consumed; if false, stays 1-craft until /hc unlock
+  unlock-on-hunt-consumed: false
+  # Mythic inventory-only lock (no chests, shulkers, barrels, bundles, ender chests, item frames, hoppers)
+  inventory-only-storage: true
+  prevent-rename: true
+  indestructible-drop: true
+  broadcast-on-craft: true
+  broadcast-on-unlock: true
+  broadcast-wielder-changes: true
+  lore:
+    - "<dark_red>Mythic Tracking Artifact</dark_red>"
+    - ""
+    - "<gray>▸ Right-Click:</gray> <white>Select an online target to hunt</white>"
+    - "<gray>▸ Tracking:</gray> <white>Points toward target (same dimension only)</white>"
+    - "<gray>▸ Within 500 Blocks:</gray> <white>1-Hour Timer + 3D Tracking Ray</white>"
+    - "<dark_gray>Unique 1-Craft | Inventory Only | Consumed After Hunt</dark_gray>"
+
+crafting:
+  enabled: true
+  # Slot 1: DIAMOND_BLOCK      | Slot 2: ENCHANTED_GOLDEN_APPLE | Slot 3: DIAMOND_BLOCK
+  # Slot 4: OMINOUS_TRIAL_KEY  | Slot 5: COMPASS                | Slot 6: OMINOUS_TRIAL_KEY
+  # Slot 7: DIAMOND_BLOCK      | Slot 8: TRIAL_KEY              | Slot 9: DIAMOND_BLOCK
+  shape:
+    - "DGD"
+    - "OKO"
+    - "DTD"
+  ingredients:
+    D: DIAMOND_BLOCK
+    G: ENCHANTED_GOLDEN_APPLE
+    O: OMINOUS_TRIAL_KEY
+    K: COMPASS
+    T: TRIAL_KEY
+
+hunt:
+  close-range-blocks: 500.0
+  escape-timer-seconds: 3600
+  pause-timer-on-dimension-change: true
+  consume-compass-on-escape: true
+  # Visual 3D tracking ray settings (visible ONLY to the hunter once within 500 blocks)
+  ray-length-blocks: 24.0
+  ray-step-blocks: 0.75
+  # Combat-log strike limit (leaves 1 & 2 cancel session; leave #3 auto-kills & transfers heart)
+  max-disconnect-strikes: 3
+  # Restrictions applied to the hunted target during an active hunt
+  block-elytra: true
+  block-trident: true
+  block-trident-melee: true
+  # Exclude Creative / Spectator players from the Target Selection GUI
+  exclude-creative-targets: false
+
+heart-transfer:
+  enabled: true
+  # BUILTIN = Built-in max health deduction (-1 heart) + usable Mythic Heart item in hunter's inventory
+  # COMMANDS = Run external Lifesteal plugin console commands below (placeholders: %hunter%, %victim%)
+  mode: "BUILTIN"
+  builtin:
+    min-hearts: 1
+    max-hearts: 20
+    heart-item-material: "NETHER_STAR"
+    heart-item-name: "<red><bold>❤ Stolen Heart</bold></red>"
+    heart-item-lore:
+      - "<gray>Claimed from a successful Hunter Compass hunt.</gray>"
+      - "<yellow>Right-Click to consume (+1 Max Heart)</yellow>"
+  commands:
+    # Example for LifestealZ or custom lifesteal plugins (only used when mode: "COMMANDS")
+    on-transfer:
+      - "lifesteal removehearts %victim% 1"
+      - "lifesteal giveitem %hunter% heart 1"
+
+messages:
+  prefix: "<dark_red>[Hunter Compass]</dark_red> "
+  no-permission: "<red>You don't have permission to do that.</red>"
+  container-blocked: "<red>The Hunter Compass must stay in your player inventory! <gray>(No chests, shulkers, barrels, bundles, or ender chests)</gray></red>"
+  rename-blocked: "<red>The Hunter Compass cannot be renamed!</red>"
+  enchant-blocked: "<red>The Hunter Compass cannot be enchanted or modified.</red>"
+  craft-locked: "<red>The Hunter Compass has already been crafted! Nobody else can craft it.</red>"
+  craft-claimed-broadcast: "<green><white>{player}</white> has crafted the <dark_red><bold>HUNTER COMPASS</bold></dark_red><green>! Nobody else can craft it now.</green>"
+  craft-unlocked-broadcast: "<yellow>The <dark_red><bold>HUNTER COMPASS</bold></dark_red> <yellow>was lost ({reason})! Its crafting recipe is unlocked again.</yellow>"
+  wielder-changed-broadcast: "<gold>Now the <dark_red><bold>HUNTER COMPASS</bold></dark_red> <gold>is wielded by <white>{player}</white>!</gold>"
+  wrong-dimension: "<red>You are not in the same dimension as your opponent.</red>"
+  being-hunted-actionbar: "<dark_red><bold>You are being hunted!</bold></dark_red>"
+  hunt-started-hunter: "<green>Hunt started on <white>{target}</white>! Follow your compass needle.</green>"
+  close-range-hunter: "<red><bold>CLOSE RANGE!</bold></red> <yellow>Within 500 blocks of <white>{target}</white> — 1-hour timer started & 3D tracking ray active!</yellow>"
+  close-range-target: "<dark_red><bold>HUNTER NEARBY!</bold></dark_red> <red>Survive for <white>1 hour</white> to escape!</red>"
+  dimension-paused-hunter: "<yellow>The player ran into another dimension. Hunting is paused. Go to that dimension to continue the hunting.</yellow>"
+  dimension-resumed-hunter: "<green>Entered the same dimension as <white>{target}</white>! Hunting has resumed.</green>"
+  dimension-resumed-target: "<dark_red><bold>The hunter entered your dimension! The hunt has resumed!</bold></dark_red>"
+  elytra-blocked: "<red>You cannot use an Elytra while being hunted!</red>"
+  trident-blocked: "<red>You cannot use a Trident while being hunted!</red>"
+  disconnect-cancelled-hunter: "<yellow><white>{target}</white> disconnected (<white>Strike {strikes}/{max}</white>). Hunting session cancelled — you kept your Hunter Compass.</yellow>"
+  combat-log-death-broadcast: "<dark_red><bold>COMBAT LOG!</bold></dark_red> <red><white>{target}</white> disconnected for the 3rd time while being hunted and was executed!</red>"
+  heart-transferred-hunter: "<red><bold>❤ HEART CLAIMED!</bold></red> <green>You received 1 heart from <white>{target}</white>!</green>"
+  heart-lost-target: "<dark_red>You lost 1 heart to <white>{hunter}</white>!</dark_red>"
+  heart-consumed: "<green>Consumed a <red><bold>❤ Stolen Heart</bold></red><green>! (+1 Max Heart)</green>"
+  heart-maxed: "<red>You are already at the maximum heart limit (<white>{max} hearts</white>).</red>"
+  hunting-over: "<gold><bold>The hunting is over.</bold></gold>"
+  target-escaped-broadcast: "<green><white>{target}</white> survived the 1-hour hunt and escaped!</green>"
+  already-hunting: "<yellow>You are already hunting <white>{target}</white>!</yellow>"
+  target-already-hunted: "<red><white>{target}</white> is already being hunted by someone else.</red>"
+  no-online-targets: "<gray>No eligible online players available to hunt.</gray>"
+  reloaded: "<green>HunterCompass configuration and recipe reloaded.</green>"

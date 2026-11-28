@@ -1,0 +1,43 @@
+name: HunterCompass
+version: 1.0.0
+main: com.huntercompass.HunterCompassPlugin
+api-version: '1.21.11'
+description: Standalone high-quality Hunter Compass plugin with 1-craft lock, player selection GUI, 500-block 3D tracking ray + 1-hour timer, Elytra/Trident block, dimension pause, 3-strike combat-log kill, and heart transfer.
+
+commands:
+  huntercompass:
+    description: Admin commands for Hunter Compass
+    aliases: [hc, hcompass]
+    usage: /huntercompass <give|unlock|cancel|strikes|status|reload> [args]
+    permission: huntercompass.admin
+
+permissions:
+  huntercompass.admin:
+    description: Full admin control over Hunter Compass
+    default: op
+    children:
+      huntercompass.admin.give: true
+      huntercompass.admin.unlock: true
+      huntercompass.admin.cancel: true
+      huntercompass.admin.strikes: true
+      huntercompass.admin.status: true
+      huntercompass.admin.reload: true
+      huntercompass.use: true
+  huntercompass.admin.give:
+    default: op
+  huntercompass.admin.unlock:
+    default: op
+  huntercompass.admin.cancel:
+    default: op
+  huntercompass.admin.strikes:
+    default: op
+  huntercompass.admin.status:
+    default: op
+  huntercompass.admin.reload:
+    default: op
+  huntercompass.use:
+    description: Allows crafting and using the Hunter Compass
+    default: true
+  huntercompass.exempt:
+    description: Exempts player from being selected/hunted by the Hunter Compass
+    default: false
